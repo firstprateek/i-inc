@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   clip,
   extractLinks,
+  firstHeading,
   firstSentence,
+  normalizeSlug,
   parsePage,
   serializePage,
   titleFromSlug,
@@ -112,6 +114,17 @@ describe("links and sentences", () => {
       "Always run pnpm check first.",
     );
     expect(firstSentence("```\ncode\n```\n\nAfter the code. More.")).toBe("After the code.");
+  });
+
+  it("reads headings and slugs in linear time", () => {
+    expect(firstHeading("intro\n##  Title text  ##\nmore")).toBe("Title text");
+    expect(firstHeading("#nospace\n####### seven")).toBeNull();
+    expect(normalizeSlug("//Tools/Vitest Mocks//")).toBe("tools/vitest-mocks");
+    const t0 = Date.now();
+    firstHeading(`# a${" ".repeat(50_000)}\u0000`);
+    normalizeSlug(`${"/".repeat(50_000)}a b`);
+    normalizeSlug(`a${"/".repeat(50_000)}b`);
+    expect(Date.now() - t0).toBeLessThan(500);
   });
 
   it("titles from slugs and counts words", () => {

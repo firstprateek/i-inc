@@ -128,11 +128,22 @@ export function titleFromSlug(slug: string): string {
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
+/** The text of an ATX heading line ("## Title ##" → "Title"), or null; linear time, no backtracking. */
+function headingText(line: string): string | null {
+  let i = 0;
+  while (i < line.length && i < 7 && line[i] === "#") i++;
+  if (i < 1 || i > 6 || !/\s/.test(line[i] ?? "")) return null;
+  let end = line.length;
+  while (end > i && (/\s/.test(line[end - 1] ?? "") || line[end - 1] === "#")) end--;
+  const text = line.slice(i, end).trim();
+  return text || null;
+}
+
 /** The first `# heading` of a body, if it has one. */
 export function firstHeading(body: string): string | null {
   for (const line of body.split("\n")) {
-    const m = line.match(/^#{1,6}\s+(.+?)\s*#*\s*$/);
-    if (m?.[1]) return m[1].trim();
+    const t = headingText(line);
+    if (t) return t;
   }
   return null;
 }
@@ -177,12 +188,12 @@ export function clip(s: string, limit: number): string {
 /** Normalizes a link target: "[[Tools/Vitest Mocks.md|mocks]]" → "tools/vitest-mocks". */
 export function normalizeSlug(raw: string): string {
   const target = raw.split(/[|#]/)[0] ?? "";
-  return target
-    .trim()
-    .toLowerCase()
-    .replace(/\.md$/, "")
-    .replace(/\s+/g, "-")
-    .replace(/^\/+|\/+$/g, "");
+  const slug = target.trim().toLowerCase().replace(/\.md$/, "").replace(/\s+/g, "-");
+  let start = 0;
+  let end = slug.length;
+  while (start < end && slug[start] === "/") start++;
+  while (end > start && slug[end - 1] === "/") end--;
+  return slug.slice(start, end);
 }
 
 /** The `[[slug]]` targets in a body, normalized, in order, without duplicates. Code is ignored. */
