@@ -2,6 +2,7 @@
 // daemon process, over streams, with no sandbox, no network and no tokens. It answers the way a coding agent
 // does so the Conversations screen has something real to show: a thought, a reply that streams in pieces, a
 // read, a plan, and an edit that asks for the owner's permission unless the mode lets edits through.
+import { randomUUID } from "node:crypto";
 import { PassThrough } from "node:stream";
 import type { AgentProcess, Launch } from "./acp.ts";
 
@@ -291,7 +292,7 @@ export class DemoAgent {
           authMethods: [],
         });
       case "session/new": {
-        const sessionId = `demo-${++this.seq}-${Math.random().toString(36).slice(2, 6)}`;
+        const sessionId = `demo-${++this.seq}-${randomUUID().slice(0, 4)}`;
         this.modes.set(sessionId, MODES.currentModeId);
         return reply({ sessionId, modes: MODES });
       }

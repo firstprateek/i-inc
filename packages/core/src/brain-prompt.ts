@@ -72,7 +72,7 @@ export function pageOfPath(
 
 // ---- The query a task turns into ------------------------------------------------------------------
 
-const fileName = /[\p{L}\p{N}_@./-]*[\p{L}\p{N}_-]\.[A-Za-z][A-Za-z0-9]{0,5}\b/gu;
+const fileName = /[\p{L}\p{N}_@./-]{0,119}[\p{L}\p{N}_-]\.[A-Za-z][A-Za-z0-9]{0,5}\b/gu;
 
 /** File names in a text ("apps/daemon/src/brain-index.ts:12"), at most `max`, without repeats. */
 export function fileNamesIn(text: string, max = 12): string[] {
@@ -162,7 +162,9 @@ export interface BrainPrompt {
 
 const escapeAttr = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/[<>]/g, "");
-const escapeBody = (s: string): string => s.replace(/<\s*(\/?)\s*(brain-page|brain)\b/gi, "<\\$1$2");
+// One character class between "<" and the name, so a run of spaces is scanned once (no backtracking).
+const escapeBody = (s: string): string =>
+  s.replace(/<[\s/]*(brain-page|brain)\b/gi, (m, name: string) => `<\\${m.includes("/") ? "/" : ""}${name}`);
 
 /** What the pages used by a prompt look like to the owner (visibility, contract C19). */
 export function usesOf(pages: RetrievedPage[]): BrainUse[] {

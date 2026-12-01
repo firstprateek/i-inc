@@ -17,6 +17,16 @@ import {
   usesOf,
 } from "../src/index.ts";
 
+describe("regexes stay linear", () => {
+  it("handles long runs of separators", () => {
+    const t0 = Date.now();
+    fileNamesIn(`${"-".repeat(50_000)} x`);
+    fileNamesIn(`${"a".repeat(50_000)}`);
+    expect(Date.now() - t0).toBeLessThan(1000);
+    expect(fileNamesIn("see apps/daemon/src/brain-index.ts:12")).toEqual(["apps/daemon/src/brain-index.ts"]);
+  });
+});
+
 describe("where a scope lives in a copy", () => {
   it("names the folders, and reads them back for the employee the copy is for", () => {
     expect(scopeDir("company")).toBe("company");
