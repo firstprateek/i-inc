@@ -38,7 +38,7 @@ inside sandboxes ([details](#not-built-yet)).
 
 *All screenshots are from demo mode (`I_INC_DEMO=1`): a scripted agent and made-up tickets.*
 
-**My role.** I designed i.inc: the product, the spec, and the safety decisions recorded as T67, T68 and T70.
+**How it was built.** I designed i.inc: the product, the spec, and the safety decisions recorded as T67, T68 and T70.
 Coding agents (Claude Code, Antigravity, Codex) wrote most of the code under my direction and review, and from
 mid-October i.inc's own employees took over part of that work. The commit history shows it: about two thirds of
 commits carry an agent co-author trailer, and the employees' commits are authored by the i.inc bot.
