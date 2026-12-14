@@ -32,7 +32,7 @@ inside sandboxes ([details](#not-built-yet)).
 - **It builds itself.** 70 commits on `main` were written by i.inc's own employees and shipped through this
   pipeline (`git log --author='(i.inc)'`).
 
-| Work board | Ticket: done-when and sessions | Company: the team |
+| Work board | Ticket: done-when, review and an engine switch | Company: the team |
 | --- | --- | --- |
 | ![Work board](docs/images/work-board.png) | ![Ticket detail](docs/images/ticket-detail.png) | ![Team](docs/images/company-team.png) |
 
